@@ -16,7 +16,7 @@
     "fmt:check": "oxfmt --check"
   },
   "dependencies": {
-    "hono": "^4.13.7"
+    "hono": "^5.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.5.1",
