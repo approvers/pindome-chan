@@ -90,6 +90,14 @@ export enum ApplicationCommandType {
   Message = 3,
 }
 
+export interface PartialChannel {
+  id: Snowflake;
+  type: number;
+  name?: string;
+  nsfw?: boolean;
+  parent_id?: Snowflake | null;
+}
+
 export interface ResolvedData {
   messages?: Record<Snowflake, PartialMessage>;
 }
@@ -131,6 +139,7 @@ export type Interaction = {
   id: Snowflake;
   guild_id: Snowflake;
   channel_id: Snowflake;
+  channel?: PartialChannel;
   member: GuildMember;
   token: string;
   version: number;
