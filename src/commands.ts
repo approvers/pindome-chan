@@ -25,6 +25,9 @@ export const makeCommands = (options: WebhookOptions): InteractionHandlers => [
       if (interaction.type !== InteractionType.ApplicationCommand) {
         return errorResponse("コマンドの種類が違うから");
       }
+      if (interaction.channel?.nsfw === true) {
+        return errorResponse("年齢制限付きチャンネルでは使えないから");
+      }
       const messages = interaction.data.resolved?.messages;
       if (messages === undefined) {
         return errorResponse("間に合わなかったから");
